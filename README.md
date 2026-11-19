@@ -1,61 +1,35 @@
-<!-- ═══════════ PAI-ATOM · Design System Primitives ═══════════ -->
-<!-- Stack: TypeScript, design tokens, ABI specification    -->
-<!-- Updated: 23 July 2026                                  -->
-<!-- ═══════════════════════════════════════════════════════ -->
+# PAI Atom (`@pai/atom`)
 
-<div align="center">
-  <img src="https://img.shields.io/badge/status-alpha-FF6B6B?style=flat-square&labelColor=0D1117" />
-  <img src="https://img.shields.io/github/license/pai-list/pai-atom?style=flat-square&color=00A36C&labelColor=0D1117" />
-  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&labelColor=0D1117" />
-</div>
+Design tokens, visual specification (`DESIGN.md`), and the Sovereign Constellation `@pai/design-system` workspace package for the **PAI Universe**.
 
-# ⚛ PAI Atom
+## Workspace Contents
 
-**Immutable PaiSkill ABI — the canonical specification for agent skill interfaces in the PAI Universe.**
+| Path | Description |
+|---|---|
+| [`DESIGN.md`](./DESIGN.md) | Google `design.md` token specification (brand colors `#00FF41`, `#7C3AED`, `#00A36C`, dark surfaces `#0A0A0C` / `#121216`, typography, radii, spacing) |
+| [`packages/pai-design-system/`](./packages/pai-design-system/) | `@pai/design-system` Style Dictionary configuration, `unified-design-system.ts`, surface helpers (`apply-*.ts`), and Vitest token tests (`test/tokens.test.ts`) |
+| [`package.json`](./package.json) | Root workspace configuration (`npm` workspaces `packages/*`) |
 
-THE ATOM defines the primitive types, function signatures, and event schemas that every PAI agent skill must implement. It is the **single source of truth** for cross-agent interoperability.
-
----
-
-## ❯ What's Inside
-
-| File | Purpose |
-|:-----|:--------|
-| [`DESIGN.md`](DESIGN.md) | Full design system specification & token values |
-| `package.json` | Published as `@pai/atom` on npm |
-| `src/` (planned) | TypeScript type definitions & validators |
-
----
-
-## ❯ Quick Start
+## Scripts (`package.json`)
 
 ```bash
-npm install @pai/atom
+npm install
+npm run build         # TypeScript build (`tsc`)
+npm run build:tokens  # Build @pai/design-system Style Dictionary tokens
+npm run lint:design   # Lint DESIGN.md with @google/design.md
 ```
 
-```typescript
-import { PaiSkillABI, PaiPrimitiveType } from '@pai/atom';
+Run design-system unit tests inside `packages/pai-design-system`:
 
-const mySkill: PaiSkillABI = {
-  name: "identity-verify",
-  inputs: [{ name: "did", type: PaiPrimitiveType.String }],
-  outputs: [{ name: "credential", type: PaiPrimitiveType.Credential }],
-};
+```bash
+npm test -w @pai/design-system
 ```
 
----
+## Related Repositories
 
-## ❯ Related
+- [`pai-list/pai-skills`](https://github.com/pai-list/pai-skills) — Skills registry and worker
+- [`pai-list/pai-agent-kit`](https://github.com/pai-list/pai-agent-kit) — Agent runtime & validator packages
 
-- [`pai-list/pai-skills`](https://github.com/pai-list/pai-skills) — Skills registry that uses ATOM types
-- [`pai-list/pai-agent-kit`](https://github.com/pai-list/pai-agent-kit) — Runtime that executes ATOM-compliant skills
+## License
 
----
-
-## ❯ License
-
-MIT © [PAI Ecosystem](https://github.com/pai-list)
-
----
-
-*The smallest unit of agent capability.*
+MIT — see [`LICENSE`](./LICENSE). Part of [PAI Universe (`pai-list`)](https://github.com/pai-list).
