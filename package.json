@@ -18,7 +18,8 @@
   "scripts": {
     "build": "tsc",
     "build:tokens": "npm run build -w @pai/design-system",
-    "lint:design": "npx @google/design.md lint DESIGN.md"
+    "lint:design": "npx @google/design.md lint DESIGN.md",
+    "typecheck": "tsc --noEmit"
   },
   "type": "module",
   "repository": {
